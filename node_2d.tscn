@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://dj36eoubounnr"]
+
+[ext_resource type="Texture2D" uid="uid://ce5276i0xspm" path="res://icon.svg" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://dtmxerrt3hni8" path="res://lava.gd" id="2_0e48y"]
+
+[sub_resource type="Gradient" id="Gradient_epypp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0hol4"]
+gradient = SubResource("Gradient_epypp")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6r6c"]
+size = Vector2(453, 65)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 128.0
+offset_bottom = 640.0
+texture = ExtResource("1_wtcfe")
+stretch_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = 672.0
+offset_top = 72.0
+offset_right = 800.0
+offset_bottom = 456.0
+texture = ExtResource("1_wtcfe")
+stretch_mode = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.25882354, 0.4, 1, 1)
+position = Vector2(480, 352)
+texture = SubResource("GradientTexture2D_0hol4")
+
+[node name="Lava" type="Area2D" parent="."]
+script = ExtResource("2_0e48y")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Lava"]
+modulate = Color(0.7793785, 0.27093643, 0.39204976, 1)
+position = Vector2(352, 608)
+scale = Vector2(7.125, 1)
+texture = SubResource("GradientTexture2D_0hol4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lava"]
+position = Vector2(349.5, 607.5)
+shape = SubResource("RectangleShape2D_q6r6c")
+
+[connection signal="body_entered" from="Lava" to="Lava" method="_on_body_entered"]

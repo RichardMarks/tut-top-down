@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://bci3ec5yeuvv8"]
+
+[ext_resource type="PackedScene" uid="uid://c1nx2yvx0svdl" path="res://enemy.tscn" id="1_vobq3"]
+[ext_resource type="Script" uid="uid://cb55miiusa6ed" path="res://bat.gd" id="2_1tubu"]
+[ext_resource type="Texture2D" uid="uid://beoi7yodwvv7g" path="res://sprites/enemies/bat.png" id="3_3tecl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jp0fn"]
+atlas = ExtResource("3_3tecl")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulak1"]
+atlas = ExtResource("3_3tecl")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pjmi"]
+atlas = ExtResource("3_3tecl")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5s65s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp0fn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulak1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pjmi")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="bat" instance=ExtResource("1_vobq3")]
+script = ExtResource("2_1tubu")
+
+[node name="Sprite2D" parent="." index="0"]
+visible = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2"]
+sprite_frames = SubResource("SpriteFrames_5s65s")
+frame = 2
+frame_progress = 0.016862253

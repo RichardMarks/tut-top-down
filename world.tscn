@@ -1,0 +1,258 @@
+[gd_scene load_steps=18 format=3 uid="uid://dxymrxpvafbt4"]
+
+[ext_resource type="PackedScene" uid="uid://cf50rvwp1gxpi" path="res://player.tscn" id="1_fj7yv"]
+[ext_resource type="Script" uid="uid://dykbxrmahlhtg" path="res://world.gd" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://bci3ec5yeuvv8" path="res://bat.tscn" id="3_dwbse"]
+[ext_resource type="Script" uid="uid://dtmxerrt3hni8" path="res://lava.gd" id="4_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://1am3rtyhewvp" path="res://ui/heart.png" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://bdudssahr4jln" path="res://potion.tscn" id="6_dwbse"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwt5"]
+size = Vector2(1216, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
+size = Vector2(1216, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_036b0"]
+size = Vector2(106, 751.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dwbse"]
+size = Vector2(106, 751.5)
+
+[sub_resource type="Gradient" id="Gradient_tlwt5"]
+colors = PackedColorArray(0.2784314, 0.7882353, 0.2784314, 1, 0.10980392, 0.5294118, 0.25882354, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_aqk2v"]
+noise_type = 3
+fractal_octaves = 4
+fractal_lacunarity = 2.92
+fractal_gain = 1.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_036b0"]
+noise = SubResource("FastNoiseLite_aqk2v")
+color_ramp = SubResource("Gradient_tlwt5")
+
+[sub_resource type="Curve2D" id="Curve2D_tlwt5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 86, 77, 0, 0, 0, 0, 512, 131, 0, 0, 0, 0, 1040, 67, 0, 0, 0, 0, 1046, 381, 0, 0, 0, 0, 1107, 603, 0, 0, 0, 0, 530, 629, 0, 0, 0, 0, 27, 618, 0, 0, 0, 0, 40, 325, 0, 0, 0, 0, 86, 77, 0, 0, 0, 0, 970, 556, 0, 0, 0, 0, 972, 132, 0, 0, 0, 0, 93, 564, 0, 0, 0, 0, 86, 77)
+}
+point_count = 13
+
+[sub_resource type="Gradient" id="Gradient_epypp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_036b0"]
+gradient = SubResource("Gradient_epypp")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkg7o"]
+size = Vector2(453, 65)
+
+[node name="world" type="Node2D"]
+script = ExtResource("1_tlwt5")
+
+[node name="bounds" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bounds"]
+position = Vector2(584, -43)
+shape = SubResource("RectangleShape2D_tlwt5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="bounds"]
+position = Vector2(580, 688)
+shape = SubResource("RectangleShape2D_aqk2v")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="bounds"]
+position = Vector2(1209, 301)
+shape = SubResource("RectangleShape2D_036b0")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="bounds"]
+position = Vector2(-55, 313)
+shape = SubResource("RectangleShape2D_dwbse")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(563, 328.5)
+scale = Vector2(3.3046875, 2.2089844)
+texture = SubResource("NoiseTexture2D_036b0")
+
+[node name="player" parent="." node_paths=PackedStringArray("player_hearts_container") instance=ExtResource("1_fj7yv")]
+position = Vector2(548, 377)
+player_hearts_container = NodePath("../CanvasLayer2/Control/player_hearts_container")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="player"]
+remote_path = NodePath("../../Node2D")
+
+[node name="enemies" type="Node2D" parent="."]
+
+[node name="bat" parent="enemies" instance=ExtResource("3_dwbse")]
+position = Vector2(226.5125, 94.81143)
+rotation = 0.1260881
+
+[node name="bat2" parent="enemies" instance=ExtResource("3_dwbse")]
+position = Vector2(1068.3723, 462.42004)
+rotation = 1.3026395
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="bat3" parent="enemies" instance=ExtResource("3_dwbse")]
+position = Vector2(375.22263, 625.6152)
+rotation = -3.1197274
+
+[node name="enemy_path" type="Path2D" parent="."]
+curve = SubResource("Curve2D_tlwt5")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="enemy_path"]
+position = Vector2(226.5125, 94.81143)
+rotation = 0.1260881
+progress = 141.64
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="enemy_path/PathFollow2D"]
+remote_path = NodePath("../../../enemies/bat")
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="enemy_path"]
+position = Vector2(1068.3723, 462.42004)
+rotation = 1.3026395
+progress = 1359.77
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="enemy_path/PathFollow2D2"]
+remote_path = NodePath("../../../enemies/bat2")
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="enemy_path"]
+position = Vector2(375.22263, 625.6152)
+rotation = -3.1197274
+progress = 2237.96
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="enemy_path/PathFollow2D3"]
+remote_path = NodePath("../../../enemies/bat3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="YouDied" type="CenterContainer" parent="CanvasLayer/UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/YouDied"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/YouDied/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "You Died"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="CanvasLayer/UI/YouDied/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "Play Again"
+
+[node name="Lava" type="Area2D" parent="."]
+position = Vector2(320, 1)
+script = ExtResource("4_aqk2v")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Lava"]
+modulate = Color(0.7793785, 0.27093643, 0.39204976, 1)
+position = Vector2(352, 608)
+scale = Vector2(7.125, 1)
+texture = SubResource("GradientTexture2D_036b0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lava"]
+position = Vector2(349.5, 607.5)
+shape = SubResource("RectangleShape2D_pkg7o")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer2"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 1
+
+[node name="player_hearts_container" type="GridContainer" parent="CanvasLayer2/Control"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 32.0
+offset_right = 414.0
+offset_bottom = 388.0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="TextureRect6" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="TextureRect8" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="TextureRect9" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="TextureRect10" type="TextureRect" parent="CanvasLayer2/Control/player_hearts_container"]
+layout_mode = 2
+texture = ExtResource("5_036b0")
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(548, 377)
+
+[node name="Camera2D" type="Camera2D" parent="Node2D"]
+position = Vector2(0, -54)
+zoom = Vector2(1.5, 1.5)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+
+[node name="items" type="Node2D" parent="."]
+
+[node name="potion" parent="items" instance=ExtResource("6_dwbse")]
+position = Vector2(1070, 126)
+
+[node name="potion2" parent="items" instance=ExtResource("6_dwbse")]
+position = Vector2(267, 409)
+
+[node name="potion3" parent="items" instance=ExtResource("6_dwbse")]
+position = Vector2(877, 501)
+
+[connection signal="pressed" from="CanvasLayer/UI/YouDied/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="body_entered" from="Lava" to="Lava" method="_on_body_entered"]
